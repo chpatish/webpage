@@ -23,7 +23,7 @@ form.addEventListener('submit', async (e) => {
     }
 
     // --- ОТПРАВКА ДАННЫХ НА БЭКЕНД RAILWAY ---
-    const backendUrl = 'https://webpage-production-5c24.up.railway.app/api/signup';
+    const backendUrl = '/api/signup';
 
 
     try {

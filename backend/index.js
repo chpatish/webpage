@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const { Pool } = require('pg');
+const path = require('path'); // ДОБАВЛЕНО: модуль для работы с путями файлов
 require('dotenv').config();
 
 const app = express();
@@ -9,6 +10,16 @@ const app = express();
 app.use(cors());
 // Разрешаем серверу читать данные из формы в формате JSON
 app.use(express.json());
+
+// --- ДОБАВЛЕННЫЙ БЛОК: Раздача фронтенда из папки ---
+// Указываем серверу, что папка frontend теперь статичная
+app.use(express.static(path.join(__dirname, 'frontend')));
+
+// При переходе на главную страницу сайта (/) отдаем наш HTML-файл
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'frontend', 'sighup.html'));
+});
+// ----------------------------------------------------
 
 // Подключаемся к базе данных PostgreSQL по нашей ссылке из .env
 const pool = new Pool({
