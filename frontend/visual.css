@@ -1,0 +1,136 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+html{
+    font-family:Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+    
+    text-align: center;
+}
+body{
+    min-height: 100vh;
+    background-image: url(https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MTZ8fHxlbnwwfHx8fHw%3D);
+    background-size: cover;
+    background-position: right;
+    overflow: hidden;
+}
+.wrapper{
+    background-color:rgb(159, 208, 237);
+    height: 100vh;
+    width: max(30%, 500px);
+    padding: 10px;
+    border-radius: 0 20px 20px 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+}
+h1{
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: rgb(205, 117, 2);
+
+}
+form{
+    width: min(400px, 100%);
+    margin-top: 20px;
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: rgb(205, 117, 2);
+}
+form > div{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+form label{
+    flex-shrink: 0;
+    height: 50px;
+    width: 50px;
+    background-color: antiquewhite;
+    fill: rgb(231, 80, 20);
+    color: rgb(231, 80, 20);
+    border-radius: 10px 0 0 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+form input{
+    box-sizing: border-box;
+    flex-grow: 1;
+    min-width: 0;
+    height: 50px;
+    padding: 1em;
+    font: inherit;
+    border-radius: 0 10px 10px 0px;
+    background-color: rgb(138, 136, 140);
+    border: 2.5px solid antiquewhite;
+    transition: 150ms ease;
+    border-left: none;
+}
+form input:hover{
+    border-color: rgb(205, 117, 2);
+}
+form input:focus{
+    outline: none;
+    border-color: rgb(0, 0, 0);
+}
+div:has(input:focus) > label{
+    background-color: rgb(0, 0, 0);
+}
+form input::placeholder{
+    color: rgb(0, 0, 0);
+}
+form button{
+    margin-top: 10px;
+    border: none; 
+    border-radius: 1000px;
+    padding: 0.85em 4em;
+    background-color: rgb(209, 184, 233);
+    font: inherit;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 250ms ease;
+    color: rgb(205, 117, 2);
+
+}
+form button:hover{
+    background-color: rgb(0, 0, 0);
+}
+form button:focus{
+    outline: none;
+    background-color: rgb(205, 117, 2);
+    color: black;
+}
+a{
+    text-decoration: none;
+   color: rgb(205, 117, 2);
+}
+a:hover{
+    text-decoration: underline;
+}
+@media(max-width: 1100px){
+    .wrapper{
+        width: min(600px, 100%);
+        border-radius: 0;
+    }
+}
+form div.incorrect label{
+    background-color: rgb(123, 123, 123);
+}
+form div.incorrect input{
+    border-color: rgb(123, 123, 123);
+}
+#error-message{
+    color: rgb(123, 123, 123);
+}
