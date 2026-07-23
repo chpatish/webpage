@@ -5,23 +5,57 @@ const password_input = document.getElementById('password-input')
 const repeat_password_input = document.getElementById('repeat-password-input')
 const error_message = document.getElementById('error-message')
 
-form.addEventListener('submit', (e) => {
-    // e.preventDefault()
+form.addEventListener('submit', async (e) => {
+    e.preventDefault() // Обязательно отменяем перезагрузку страницы, чтобы успел уйти запрос
+
+    if(firsname_input){
+        // if we have a firstname input then we are in the signup
+        errors = getSignupFormErrors(firsname_input.value, email_input.value, password_input.value, repeat_password_input.value)
+    }else{
+        // if we don't have a firstname input then we are in the login
+        errors = getLoginFormErrors(email_input.value, password_input.value)
+    }
+
+    if(errors.length > 0){
+        // if there are any errors
+        error_message.innerText = errors.join('. ')
+        return; // Останавливаем код, если есть ошибки валидации на фронтенде
+    }
+
+    // --- ОТПРАВКА ДАННЫХ НА БЭКЕНД RAILWAY ---
+    const backendUrl = 'https://webpage-production-5c24.up.railway.app/api/signup';
 
 
+    try {
+        const response = await fetch(backendUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                firstname: firsname_input.value,
+                email: email_input.value,
+                password: password_input.value
+            })
+        });
 
-if(firsname_input){
-    // if we have a firstname input then we are in the signup
-    errors = getSignupFormErrors(firsname_input.value, email_input.value, password_input.value, repeat_password_input.value)
-}else{
-    // if we don't have a firstname input then we are in the login
-    errors = getLoginFormErrors(email_input.value, password_input.value)
-}if(errors.length > 0){
-    // if there are any errors
-    e.preventDefault()
-    error_message.innerText = errors.join('. ')
-}
+        const data = await response.json();
+
+        if (response.ok) {
+            // Если бэкенд успешно сохранил пользователя
+            alert('Успех: ' + data.message);
+            form.reset(); // Очищаем поля формы
+        } else {
+            // Если бэкенд вернул ошибку (например, "Этот email уже зарегистрирован")
+            error_message.innerText = data.error;
+        }
+    } catch (err) {
+        // Если сервер Railway выключен или упал
+        error_message.innerText = 'Не удалось связаться с сервером.';
+        console.error(err);
+    }
 })
+
 
 function getSignupFormErrors(firstname, email, password, repeatPassword){
     let errors = []
